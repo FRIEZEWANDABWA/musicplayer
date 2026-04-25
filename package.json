@@ -1,0 +1,73 @@
+{
+  "name": "broadcast-automation-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kofisi Music Player desktop broadcast automation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FRIEZEWANDABWA/musicplayer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FRIEZEWANDABWA/musicplayer/issues"
+  },
+  "homepage": "https://github.com/FRIEZEWANDABWA/musicplayer#readme",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "node scripts/ensure-admin.mjs && electron-vite dev",
+    "dev:admin": "vite dev --config vite.admin.config.ts",
+    "build": "electron-vite build && vite build --config vite.admin.config.ts",
+    "rebuild:native": "electron-rebuild -f -w better-sqlite3",
+    "setup": "npm install && npm run rebuild:native && npm run build",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder --win",
+    "preview": "electron-vite preview"
+  },
+  "dependencies": {
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "better-sqlite3": "^12.9.0",
+    "chokidar": "^4.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "node-schedule": "^2.1.1"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.4",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.14.1",
+    "@types/node-schedule": "^2.1.8",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "electron": "^35.1.5",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^3.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.3"
+  },
+  "build": {
+    "appId": "com.broadcastautomation.platform",
+    "productName": "Kofisi Music Player",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**",
+      "package.json",
+      "node_modules/**"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
